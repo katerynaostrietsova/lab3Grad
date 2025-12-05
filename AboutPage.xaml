@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="lab3Graduates.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Про програму">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Облік випускників"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Frame Padding="10"
+                   CornerRadius="8"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Автор: Острєцова Катерина Володимирівна"
+                           FontSize="16" />
+                    <Label Text="Курс: 2"
+                           FontSize="16" />
+                    <Label Text="Група: К-24"
+                           FontSize="16" />
+                    <Label Text="Рік виконання: 2025"
+                           FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Опис програми"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label Text="Додаток призначений для ведення обліку випускників: зберігання їхніх анкетних даних у форматі JSON, перегляду та редагування інформації, пошуку за основними параметрами (ПІБ, факультет, рік вступу) та відображення списку у табличному вигляді."
+                   FontSize="14" />
+
+            <Label Text="Програма реалізована за шаблоном .NET MAUI з використанням підходу MVVM, LINQ-запитів для фільтрації даних та серіалізації/десеріалізації JSON."
+                   FontSize="14" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

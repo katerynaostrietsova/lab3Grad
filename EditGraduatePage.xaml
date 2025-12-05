@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="lab3Graduates.Views.EditGraduatePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Редагування випускника">
+
+
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid Padding="16" RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                
+                <VerticalStackLayout Grid.Row="0" Spacing="4">
+                    <Label Text="П.І.Б."
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: Іваненко Марія Василівна"
+                           Text="{Binding FullName}" />
+                </VerticalStackLayout>
+
+               
+                <VerticalStackLayout Grid.Row="1" Spacing="4" Margin="0,4,0,0">
+                    <Label Text="Факультет"
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: ФІТ"
+                           Text="{Binding Faculty}" />
+                </VerticalStackLayout>
+
+               
+                <VerticalStackLayout Grid.Row="2" Spacing="4" Margin="0,4,0,0">
+                    <Label Text="Кафедра"
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: Кафедра комп'ютерних наук"
+                           Text="{Binding Department}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Spacing="4" Margin="0,4,0,0">
+                    <Label Text="Спеціальність"
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: Інженерія програмного забезпечення"
+                           Text="{Binding Specialty}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="4" Spacing="4" Margin="0,4,0,0">
+                    <Label Text="Рік вступу"
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: 2019"
+                           Keyboard="Numeric"
+                           Text="{Binding EnrollmentYear}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="5" Spacing="4" Margin="0,4,0,0">
+                    <Label Text="Рік закінчення"
+                           FontAttributes="Bold" />
+                    <Entry Placeholder="Наприклад: 2023"
+                           Keyboard="Numeric"
+                           Text="{Binding GraduationYear}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="6" Spacing="4" Margin="0,8,0,0">
+                    <Label Text="Переміщення по роботі"
+                           FontAttributes="Bold" />
+                    <Editor
+                        HeightRequest="150"
+                        Placeholder="Кожне переміщення з нового рядка&#10;Наприклад:&#10;2022 – Стажер у EPAM&#10;2023 – Junior Developer у SoftServe"
+                        Text="{Binding CareerMovementsText}" />
+                </VerticalStackLayout>
+
+                <Grid Grid.Row="7"
+                      Margin="0,12,0,0"
+                      ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                            Text="Зберегти"
+                            Command="{Binding SaveCommand}" />
+
+                    <Button Grid.Column="1"
+                            Text="Скасувати"
+                            Command="{Binding CancelCommand}" />
+                </Grid>
+
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

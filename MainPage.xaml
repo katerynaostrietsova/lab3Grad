@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="lab3Graduates.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:lab3Graduates.ViewModels"
+    Title="Облік випускників">
+
+    <ContentPage.BindingContext>
+        <viewModels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Content>
+        <Grid Padding="16" RowSpacing="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Text="Облік випускників"
+                   FontSize="24"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+
+            <Grid Grid.Row="1"
+                  ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Text="Відкрити JSON"
+                        Command="{Binding LoadFileCommand}" />
+
+                <Button Grid.Column="1"
+                        Text="Зберегти"
+                        Command="{Binding SaveFileCommand}" />
+
+                <Label Grid.Column="2" />
+
+                <Button Grid.Column="3"
+                        Text="Про програму"
+                        Clicked="OnAboutClicked" />
+            </Grid>
+
+            <Frame Grid.Row="2"
+                   Margin="0,8,0,0"
+                   Padding="10"
+                   HasShadow="True"
+                   CornerRadius="8">
+                <Grid RowSpacing="6"
+                      ColumnSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="Пошук за ПІБ:" />
+                    <Label Grid.Row="0" Grid.Column="1" Text="Факультет:" />
+                    <Label Grid.Row="0" Grid.Column="2" Text="Рік вступу:" />
+
+                    <Entry Grid.Row="1"
+                           Grid.Column="0"
+                           Placeholder="Напр. Іваненко"
+                           Text="{Binding SearchName}" />
+
+                    <Entry Grid.Row="1"
+                           Grid.Column="1"
+                           Placeholder="Напр. ФІТ"
+                           Text="{Binding SearchFaculty}" />
+
+                    <Entry Grid.Row="1"
+                           Grid.Column="2"
+                           Placeholder="Напр. 2019"
+                           Keyboard="Numeric"
+                           Text="{Binding SearchEnrollmentYear}" />
+                </Grid>
+            </Frame>
+
+            <Grid Grid.Row="3"
+                  Margin="0,8,0,0"
+                  ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Text="Пошук"
+                        Command="{Binding SearchCommand}" />
+
+                <Button Grid.Column="1"
+                        Text="Скинути"
+                        Command="{Binding ResetSearchCommand}" />
+
+                <Label Grid.Column="2" />
+
+                <Button Grid.Column="3"
+                        Text="Додати"
+                        Clicked="OnAddGraduateClicked" />
+
+                <Button Grid.Column="4"
+                        Text="Редагувати"
+                        Clicked="OnEditGraduateClicked" />
+
+                <Button Grid.Column="5"
+                        Text="Видалити"
+                        Clicked="OnDeleteGraduateClicked" />
+            </Grid>
+
+            <CollectionView Grid.Row="4"
+                            x:Name="GraduatesCollection"
+                            ItemsSource="{Binding FilteredGraduates}"
+                            SelectionMode="Single">
+
+                <CollectionView.Header>
+                    <Grid Padding="4"
+                          ColumnSpacing="8"
+                          BackgroundColor="#FFFFFF">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.5*" />
+                            
+                            <ColumnDefinition Width="2*" />
+                           
+                            <ColumnDefinition Width="2*" />
+                          
+                            <ColumnDefinition Width="2*" />
+                           
+                            <ColumnDefinition Width="Auto" />
+                        
+                            <ColumnDefinition Width="Auto" />
+                            
+                            <ColumnDefinition Width="2.5*" />
+                           
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0"
+                               Text="П.І.Б."
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Column="1"
+                               Text="Факультет"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Column="2"
+                               Text="Кафедра"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Column="3"
+                               Text="Спеціальність"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Column="4"
+                               Text="Рік вступу"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="End" />
+
+                        <Label Grid.Column="5"
+                               Text="Рік закінчення"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="End" />
+
+                        <Label Grid.Column="6"
+                               Text="Місце роботи"
+                               FontAttributes="Bold" />
+                      
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="4"
+                              ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2.5*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                               
+                                <ColumnDefinition Width="2.5*" />
+                              
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                                   Text="{Binding FullName}" />
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Faculty}" />
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Department}" />
+
+                            <Label Grid.Column="3"
+                                   Text="{Binding Specialty}" />
+
+                            <Label Grid.Column="4"
+                                   Text="{Binding EnrollmentYear}"
+                                   HorizontalTextAlignment="End" />
+
+                            <Label Grid.Column="5"
+                                   Text="{Binding GraduationYear}"
+                                   HorizontalTextAlignment="End" />
+
+                            <Label Grid.Column="6"
+                                   Text="{Binding LastCareerMovement}"
+                                   LineBreakMode="TailTruncation" />
+                            
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

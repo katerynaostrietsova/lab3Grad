@@ -1,0 +1,83 @@
+[
+  {
+    "FullName": "Іваненко Марія Василівна",
+    "Faculty": "Факультет інформаційних технологій",
+    "Department": "Кафедра комп\u0027ютерних наук",
+    "Specialty": "Інженерія програмного забезпечення",
+    "EnrollmentYear": 2019,
+    "GraduationYear": 2022,
+    "CareerMovements": [
+      "2022 \u2013 Стажер у EPAM (розробка ПЗ)",
+      "2023 \u2013 Junior .NET Developer у SoftServe"
+    ],
+    "LastCareerMovement": "2023 \u2013 Junior .NET Developer у SoftServe"
+  },
+  {
+    "FullName": "Петренко Андрій Олегович",
+    "Faculty": "Факультет кібернетики",
+    "Department": "Кафедра системного аналізу",
+    "Specialty": "Системний аналіз",
+    "EnrollmentYear": 2018,
+    "GraduationYear": 2022,
+    "CareerMovements": [
+      "2021 \u2013 Аналітик-початківець у DataArt",
+      "2022 \u2013 System Analyst у GlobalLogic",
+      "2024 \u2013 Product Analyst у Grammarly"
+    ],
+    "LastCareerMovement": "2024 \u2013 Product Analyst у Grammarly"
+  },
+  {
+    "FullName": "Сидорчук Олена Миколаївна",
+    "Faculty": "Факультет прикладної математики",
+    "Department": "Кафедра прикладної статистики",
+    "Specialty": "Прикладна математика",
+    "EnrollmentYear": 2020,
+    "GraduationYear": 2024,
+    "CareerMovements": [
+      "2023 \u2013 Стажер з Data Science у Grammarly"
+    ],
+    "LastCareerMovement": "2023 \u2013 Стажер з Data Science у Grammarly"
+  },
+  {
+    "FullName": "Коваленко Дмитро Сергійович",
+    "Faculty": "Факультет інформаційних технологій",
+    "Department": "Кафедра комп\u0027ютерної інженерії",
+    "Specialty": "Комп\u0027ютерна інженерія",
+    "EnrollmentYear": 2017,
+    "GraduationYear": 2021,
+    "CareerMovements": [
+      "2020 \u2013 Системний адміністратор у університетській мережі",
+      "2021 \u2013 DevOps Engineer у N-iX",
+      "2023 \u2013 Middle DevOps Engineer у EPAM"
+    ],
+    "LastCareerMovement": "2023 \u2013 Middle DevOps Engineer у EPAM"
+  },
+  {
+    "FullName": "Гнатюк Ірина Юріївна",
+    "Faculty": "Економічний факультет",
+    "Department": "Кафедра економічної кібернетики",
+    "Specialty": "Економічна кібернетика",
+    "EnrollmentYear": 2016,
+    "GraduationYear": 2020,
+    "CareerMovements": [
+      "2019 \u2013 Стажер-аналітик у Deloitte",
+      "2020 \u2013 Junior Data Analyst у Luxoft",
+      "2022 \u2013 Senior Data Analyst у Luxoft"
+    ],
+    "LastCareerMovement": "2022 \u2013 Senior Data Analyst у Luxoft"
+  },
+  {
+    "FullName": "Мельник Олександр Петрович",
+    "Faculty": "Факультет соціології",
+    "Department": "Кафедра методів соціологічних досліджень",
+    "Specialty": "Соціологія",
+    "EnrollmentYear": 2015,
+    "GraduationYear": 2019,
+    "CareerMovements": [
+      "2018 \u2013 Польовий дослідник у соціологічній агенції",
+      "2019 \u2013 Аналітик опитувань у Kantar",
+      "2021 \u2013 Research Lead у маркетинговому агентстві"
+    ],
+    "LastCareerMovement": "2021 \u2013 Research Lead у маркетинговому агентстві"
+  }
+]
